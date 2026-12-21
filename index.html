@@ -6,6 +6,7 @@
 <script>
 (async()=>{const m=document.getElementById("m"),say=(t,r)=>{m.textContent=t;document.getElementById("r").hidden=!r};
 try{sessionStorage.removeItem("gk")}catch(e){}
+if(/[?&]i=1(&|$)/.test(location.search)){try{sessionStorage.setItem("pp-i","1")}catch(e){}}
 const ok=x=>/^[0-9a-f]{32}$/.test(x),hb=/(^#|&)b=[0-9a-fA-F-]{32,36}/.test(location.hash);
 let b=((location.search.match(/[?&]b=([0-9a-fA-F-]{32,36})/)||[])[1]||(location.hash.match(/b=([0-9a-fA-F-]{32,36})/)||[])[1]||"").replace(/-/g,"").toLowerCase();
 if(!ok(b)){try{b=sessionStorage.getItem("gb")||localStorage.getItem("gb")||""}catch(e){b=""}}
