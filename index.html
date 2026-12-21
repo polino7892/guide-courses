@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Guide</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:light-dark(#f6f4fb,#16131f);color:light-dark(#1d1a26,#ece9f5)}p{max-width:32ch;text-align:center;padding:24px;opacity:.85}</style>
+</head><body><p id="m">Chargement du guide…</p>
+<script>
+(async()=>{const m=document.getElementById("m"),no=()=>{m.textContent="Ce guide est réservé aux clients de Dovakhyne."};
+let k=(location.hash.match(/k=([A-Za-z0-9_-]{43})/)||[])[1];
+if(k){try{sessionStorage.setItem("gk",k)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
+else{try{k=sessionStorage.getItem("gk")}catch(e){}}
+if(!k){no();return}
+try{const s=k.replace(/-/g,"+").replace(/_/g,"/");
+const key=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
+const r=await fetch("app.bin",{cache:"no-cache"});if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+let h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12)));
+h=h.replace("<head>","<head><script>window.__GKS="+JSON.stringify(k)+"<\/script>");
+document.open();document.write(h);document.close()}catch(e){no()}})();
+</script></body></html>
