@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Guide</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Guide courses</title><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Guide courses"><meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15131e" media="(prefers-color-scheme: dark)">
 <style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:start center;font:16px/1.5 system-ui,sans-serif;background:light-dark(#f6f4fb,#16131f);color:light-dark(#1d1a26,#ece9f5)}div{max-width:34ch;text-align:center;padding:72px 24px 24px}p{margin:0 0 14px;opacity:.85}button{font:inherit;padding:9px 18px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}</style>
 </head><body><div><p id="m">Vérification de ton accès…</p><button id="r" hidden onclick="location.reload()">Réessayer</button></div>
 <script>
 (async()=>{const m=document.getElementById("m"),say=(t,r)=>{m.textContent=t;document.getElementById("r").hidden=!r};
 try{sessionStorage.removeItem("gk")}catch(e){}
-let b=((location.hash.match(/b=([0-9a-fA-F-]{32,36})/)||[])[1]||"").replace(/-/g,"").toLowerCase();
-if(/^[0-9a-f]{32}$/.test(b)){try{sessionStorage.setItem("gb",b)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
-else{try{b=sessionStorage.getItem("gb")||""}catch(e){b=""}}
+const ok=x=>/^[0-9a-f]{32}$/.test(x),hb=/(^#|&)b=[0-9a-fA-F-]{32,36}/.test(location.hash);
+let b=((location.search.match(/[?&]b=([0-9a-fA-F-]{32,36})/)||[])[1]||(location.hash.match(/b=([0-9a-fA-F-]{32,36})/)||[])[1]||"").replace(/-/g,"").toLowerCase();
+if(!ok(b)){try{b=sessionStorage.getItem("gb")||localStorage.getItem("gb")||""}catch(e){b=""}}
+if(ok(b)){try{sessionStorage.setItem("gb",b);localStorage.setItem("gb",b)}catch(e){}history.replaceState(null,"",location.pathname+"?b="+b+(hb?"":location.hash))}
 if(!/^[0-9a-f]{32}$/.test(b)){say("Ce guide est réservé aux clients de Dovakhyne.");return}
 let k="";
 try{const r=await fetch("https://hook.eu1.make.com/froc7s1hn2aifegbmvjbmbssqslhcxrr?b="+b,{cache:"no-store",credentials:"omit"});
